@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BranchLens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#5840b2;--t:#efeaff;--glow:#c3b7ff">
+  <header>
+    <nav><b><i>Y</i>BranchLens</b><span>MACHINE LEARNING</span></nav>
+    <h1>Trace a prediction</h1>
+    <p>Train a decision tree on synthetic sensor readings and follow a new reading through each split.</p>
+  </header>
+  <main>
+    <aside><h2>Training set</h2>
+<label>Heat, vibration, class (A or B)<textarea id="data" rows="9" maxlength="6000" wrap="off" spellcheck="false"></textarea></label>
+<div class="pair"><label>Max depth<select id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label>Min leaf size<select id="minimum"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
+<button class="primary" id="fit">Train &amp; evaluate →</button>
+<h2>Probe a reading</h2>
+<label>Heat · <span id="xLabel"></span><input id="x" type="range" min="0" max="100" value="72"></label>
+<label>Vibration · <span id="yLabel"></span><input id="y" type="range" min="0" max="100" value="58"></label>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Decision regions</h2><span class="badge" id="leaves"></span></div>
+<div id="map"></div>
+<div class="row"><small>● Class A　 ◆ Class B　 ⊕ Probe</small><small>Tap the map to predict</small></div>
+<article id="path"></article>
+<details><summary>Leave-one-out results</summary><div id="validation"></div></details>
+<details><summary>Learned rules</summary><div class="scroll" id="rules"></div></details>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 BranchLens</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
