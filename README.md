@@ -1,5 +1,7 @@
 # BranchLens
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Fit a decision tree to two features, inspect the learned regions and follow a prediction from the root to a leaf.
 
 ![BranchLens plotting 24 synthetic readings with four leaves, a class B probe and 87.5 percent leave-one-out accuracy](./preview.png)
@@ -24,3 +26,34 @@ Leave-one-out evaluation rebuilds a tree for each omitted row and predicts that 
 ## Development
 
 Run `node --test test.cjs` with Node.js 20+. Tests cover both features, boundary decisions, ties in feature values, stopping rules and validation. The algorithm is in `engine.js`. The SVG map and controls are in `app.js`. Export includes the training rows, tree, validation results and current probe.
+
+## Local walkthrough
+
+![Animated walkthrough of BranchLens showing decision path with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/BranchLens.git
+cd BranchLens
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Training points"] --> B["Decision tree fit"]
+    B --> C["Decision path"]
+```
+
